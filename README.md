@@ -27,17 +27,14 @@ The Minimum Viable Product (MVP) for this version includes:
 - File I/O persistence reading from and writing to 'sessions.csv' in the root folder. 
 
 ## Setup
-
-*(Note: These commands will become active once the Java source files are added to the repository once I start working on the coding implementation of the project.)*
-
 Step-by-step: how does someone who just cloned your repo get it
 running?
 
 ```bash
 git clone https://github.com/ritisha-ojha/music-practice-tracker
 cd music-practice-tracker
-javac *.java
-java Main
+javac src/Main.java
+java -cp src Main
 ```
 
 ## Usage
@@ -54,18 +51,19 @@ Welcome to the Music Practice Tracker!
 Display Main Menu:
 1. Log Practice
 2. View Summary
-3. Exit
+3. View Summary by Instrument
+4. Exit
 Enter your choice: 1
 Enter instrument: Violin
-Enter practice time (minutes): 60
-Session saved Successfully!
+Enter practice time (minutes): 30
+Session saved successfully to the file!
 Display Main Menu:
 1. Log Practice
 2. View Summary
-3. Exit
-Enter your choice: 3
+3. View Summary by Instrument
+4. Exit
+Enter your choice: 4
 Thank you for choosing the Music Practice Tracker!
-Happy practicing :)
 ```
 
 ## Roadmap
@@ -73,7 +71,7 @@ Happy practicing :)
 Features you haven't built yet but plan to.
 
 - [ ] Add focus rating and specific piece titles as features.
-- [ ] Let the user look at the list of logs for a specific instrument (violin vs piano)
+- [ ] Let the user look at the list of logs for a specific instrument (ex: violin vs piano)
 
 ## Author
 

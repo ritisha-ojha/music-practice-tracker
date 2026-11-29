@@ -71,7 +71,7 @@ Thank you for choosing the Music Practice Tracker!
 Features you haven't built yet but plan to.
 
 - [ ] Add focus rating and specific piece titles as features.
-- [ ] Let the user look at the list of logs for a specific instrument (ex: violin vs piano)
+- [x] Let the user look at the list of logs for a specific instrument (ex: violin vs piano)
 
 ## Author
 

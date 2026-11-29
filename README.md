@@ -43,7 +43,8 @@ java -cp src Main
 How to actually run the thing, with examples.
 
 ```bash
-java Main
+javac src/Main.java
+java -cp src Main
 ```
 
 *Sample Terminal Interaction:*

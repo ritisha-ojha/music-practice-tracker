@@ -27,6 +27,7 @@ The Minimum Viable Product (MVP) for this version includes:
 - File I/O persistence reading from and writing to 'sessions.csv' in the root folder. 
 
 ## Setup
+
 Step-by-step: how does someone who just cloned your repo get it
 running?
 
@@ -72,6 +73,10 @@ Features you haven't built yet but plan to.
 
 - [ ] Add focus rating and specific piece titles as features.
 - [x] Let the user look at the list of logs for a specific instrument (ex: violin vs piano)
+
+## Demo
+
+Watch the video walkthrough of the project here: [Music Practice Tracker Demo](https://drive.google.com/file/d/1yG8B8KEalsLxd16R8hptWxtDiaDI1fZe/view?usp=sharing)
 
 ## Author
 

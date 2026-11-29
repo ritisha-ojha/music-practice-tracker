@@ -96,7 +96,21 @@ public class Main {
                     // In case if sessions.csv hasn't been created yet . . . it handles that case!
                     System.out.println("Whoops! The file sessions.csv does not exist yet! First add some practice sessions so that we can calculate the statistics for you :)");
                 }
-                System.out.println("The rest of this feature will be coming soon!");
+
+                // Initialize the variable that holds the sum of all the practice sessions' minutes
+                int totalMinutes = 0;
+
+                // Loop through the ArrayList to add up every recorded practice session time length (in minutes)
+                for (int i = 0; i < minutes.size(); i++) {
+                    totalMinutes += minutes.get(i);
+                }
+
+                // Convert the total minutes spent practicing into hours
+                double totalHours = totalMinutes / 60.0;
+
+                // Display the final statistics, using String.format to keep the output clean (2 decimal places)
+                System.out.println("Total hours spent practicing: " + String.format("%.2f", totalHours));
+                System.out.println("Total Sessions: " + totalSessions);
             } else if (choice == 3) {
                 System.out.println("Thank you for choosing the Music Practice Tracker!");
             } else {

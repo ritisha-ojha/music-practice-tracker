@@ -16,11 +16,12 @@ public class Main {
         System.out.println("Welcome to the Music Practice Tracker!");
         System.out.println("Display Main Menu:");
 
-        // Keep the loop running until user chooses to exit (choice 3)
-        while (choice != 3) {
+        // Keep the loop running until user chooses to exit (choice 4)
+        while (choice != 4) {
             System.out.println("1. Log Practice");
             System.out.println("2. View Summary");
-            System.out.println("3. Exit");
+            System.out.println("3. View Summary by Instrument");
+            System.out.println("4. Exit");
             System.out.print("Enter your choice: ");
 
             // Read the entire line so that hitting enter
@@ -32,7 +33,7 @@ public class Main {
             try {
                 choice = Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid number (1, 2, or 3).");
+                System.out.println("Please enter a valid number (1, 2, 3 or 4).");
                 continue;  // Skip the rest of the while loop and show the main menu again
             }   
 
@@ -112,9 +113,53 @@ public class Main {
                 System.out.println("Total hours spent practicing: " + String.format("%.2f", totalHours));
                 System.out.println("Total Sessions: " + totalSessions);
             } else if (choice == 3) {
+                System.out.print("Enter instrument to filter by: ");
+                String instrument = scanner.nextLine();
+
+                int totalSessions = 0;
+                ArrayList<Integer> minutes = new ArrayList<>();
+
+                // Read previous practice sessions from sessions.csv using BufferedReader
+                try (BufferedReader br = new BufferedReader(new FileReader("sessions.csv"))) {
+                    String line = "";
+
+                    // Loop through each line in the file until there are no more lines (null indicates no more lines)
+                    while ((line = br.readLine()) != null) {
+                        // Split the entry into an array (arr[0] is the instrument and arr[1] is the time spent practicing)
+                        String[] arr = line.split(",");
+
+                        // Add the time only if it belongs to the instrument the user wants to filter
+                        // Convert the time spent practicing (in minutes) from a string into an integer and add it to the list
+                        if (arr[0].equalsIgnoreCase(instrument)) {
+                            minutes.add(Integer.parseInt(arr[1]));
+                            totalSessions++;
+                        }
+                    }
+                } catch (IOException e) {
+                    // In case if sessions.csv hasn't been created yet ... it handles that case!
+                    System.out.println("Whoops! The file sessions.csv does not exist yet! First add some practice sessions so that we can calculate the statistics for you :)");
+                }
+
+                // Initialize the variable that holds the sum of all the practice sessions' minutes
+                int totalMinutes = 0;
+
+                // Loop through the ArrayList to add up every recorded practice session time length (in minutes) that is associated with that instrument
+                for (int i = 0; i < minutes.size(); i++) {
+                    totalMinutes += minutes.get(i);
+                }
+
+                // Convert the total minutes spent practicing into hours
+                double totalHours = totalMinutes / 60.0;
+
+                // Display the final statistics, using String.format to keep the output clean (2 decimal places)
+                System.out.println("---Filtered Summary for " + instrument + "---");
+                System.out.println("Total hours practicing " + instrument + ": " + String.format("%.2f", totalHours));
+                System.out.println("Total Sessions: " + totalSessions);
+            } else if (choice == 4) {
                 System.out.println("Thank you for choosing the Music Practice Tracker!");
             } else {
-                System.out.println("Invalid choice. Please enter 1, 2, or 3.");
+                System.out.println("Invalid choice. Please enter 1, 2, 3, or 4.");
+
             }
         }
         scanner.close();
